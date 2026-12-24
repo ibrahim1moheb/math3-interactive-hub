@@ -5,6 +5,8 @@ import { ProblemCard } from './ProblemCard';
 import { LaplaceExpAreaPlot, InverseGoldenPlot } from './visuals/LaplacePlots2D';
 import { LaplaceSurface3D } from './visuals/LaplaceSurface3D';
 import { DampingHelix3D } from './visuals/DampingHelix3D';
+import { FourierHarmonics2D } from './visuals/FourierHarmonics2D';
+import { FourierWaves3D } from './visuals/FourierWaves3D';
 import { BidiText } from './BidiText';
 
 interface LessonBlocksProps {
@@ -316,6 +318,30 @@ export function LessonBlocks({
                   </h4>
                 )}
                 <DampingHelix3D compact />
+              </div>
+            );
+
+          case 'embed-fourier-harmonics':
+            return (
+              <div key={idx} className="space-y-2">
+                {block.title && (
+                  <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                    {block.title}
+                  </h4>
+                )}
+                <FourierHarmonics2D />
+              </div>
+            );
+
+          case 'embed-fourier-3d':
+            return (
+              <div key={idx} className="space-y-2">
+                {block.title && (
+                  <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                    {block.title}
+                  </h4>
+                )}
+                <FourierWaves3D />
               </div>
             );
 

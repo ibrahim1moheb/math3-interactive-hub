@@ -49,6 +49,8 @@ export type BlockKind =
   | 'embed-surface3d'
   | 'embed-helix3d'
   | 'embed-inverse-plot'
+  | 'embed-fourier-harmonics'
+  | 'embed-fourier-3d'
   | 'problems-ref';
 
 export interface LessonBlock {

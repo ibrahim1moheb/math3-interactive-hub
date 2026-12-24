@@ -38,7 +38,7 @@ export function Layout({ children, dark, onToggleDark, completedLessons }: Layou
   const navLinks = [
     { to: '/', label: 'لوحة المنهج', icon: Home },
     { to: '/laplace-lab', label: 'مختبر لابلاس 3D', icon: Box },
-    { to: '/exam-bank', label: 'بنك الامتحانات (18 حل)', icon: ClipboardList },
+    { to: '/exam-bank', label: 'بنك الامتحانات (28 حل)', icon: ClipboardList },
     { to: '/formula-sheet', label: 'ورقة القوانين والقاموس', icon: FileSpreadsheet },
   ];
 
@@ -251,7 +251,7 @@ export function Layout({ children, dark, onToggleDark, completedLessons }: Layou
               كلية الحاسبات والمعلومات — جامعة كفر الشيخ
               <span className="mx-2 hidden text-slate-400 sm:inline">•</span>
               <span className="hidden text-sky-600 dark:text-sky-400 sm:inline">
-                البدء الحالي: تحويلات لابلاس (مكتملة 100%)
+                متاح: لابلاس + فورييه (9/11 درساً)
               </span>
             </div>
           </div>

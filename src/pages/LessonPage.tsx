@@ -13,7 +13,10 @@ import {
 import { LESSONS, getLessonById, getUnitById } from '../data/curriculum';
 import { getLessonContent } from '../data/lessons';
 import { LAPLACE_PROBLEMS } from '../data/problems/laplaceProblems';
+import { FOURIER_PROBLEMS } from '../data/problems/fourierProblems';
 import { getYoutubeByIds } from '../data/youtube';
+
+const ALL_PROBLEMS = [...LAPLACE_PROBLEMS, ...FOURIER_PROBLEMS];
 import { LessonBlocks } from '../components/LessonBlocks';
 import { YoutubeSection } from '../components/YoutubeSection';
 import { BidiText } from '../components/BidiText';
@@ -219,7 +222,7 @@ export function LessonPage({
 
           <LessonBlocks
             blocks={sec.blocks}
-            allProblems={LAPLACE_PROBLEMS}
+            allProblems={ALL_PROBLEMS}
             masteredIds={masteredIds}
             onToggleMastered={onToggleMastered}
           />

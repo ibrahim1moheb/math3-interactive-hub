@@ -56,11 +56,11 @@ export const GLOSSARY: GlossaryItem[] = [
 ];
 
 export const EXAM_FREQUENCY_DATA = [
-  { label: 'برهان نظرية المشتقة (فورييه)', count: 5, status: 'missing' as const },
+  { label: 'برهان نظرية المشتقة (فورييه)', count: 5, status: 'complete' as const },
   { label: 'لابلاس العكسي: 25 / s³(s²+4s+5)', count: 4, status: 'complete' as const },
   { label: 'لابلاس: e³ᵗ + cos(6t) - e³ᵗcos(6t)', count: 3, status: 'complete' as const },
-  { label: 'متسلسلة جيب التمام لـ x', count: 3, status: 'missing' as const },
-  { label: 'متسلسلة فورييه لدالة الخطوة', count: 3, status: 'missing' as const },
+  { label: 'متسلسلة جيب التمام لـ x', count: 3, status: 'complete' as const },
+  { label: 'متسلسلة فورييه لدالة الخطوة', count: 3, status: 'complete' as const },
   { label: 'تحويل Z للمتتابعة الأسية', count: 3, status: 'missing' as const },
   { label: 'تحويل Z لـ aⁿ cos(nπ/2)', count: 3, status: 'missing' as const },
   { label: 'MCQ لابلاس: t cosh(3t)', count: 3, status: 'complete' as const },
@@ -68,16 +68,20 @@ export const EXAM_FREQUENCY_DATA = [
   { label: 'MCQ لابلاس: t² sinh(2t)', count: 2, status: 'complete' as const },
 ];
 
+export const FOURIER_FORMULAS = [
+  { nameAr: 'متسلسلة فورييه على [-π, π]', math: 'f(x) \\approx a_0 + \\sum_{n=1}^{\\infty}(a_n\\cos nx + b_n\\sin nx)' },
+  { nameAr: 'معاملات فورييه الثلاثة', math: 'a_0 = \\dfrac{1}{2\\pi}\\int_{-\\pi}^{\\pi} f\\,dx,\\quad a_n = \\dfrac{1}{\\pi}\\int_{-\\pi}^{\\pi} f\\cos nx\\,dx,\\quad b_n = \\dfrac{1}{\\pi}\\int_{-\\pi}^{\\pi} f\\sin nx\\,dx' },
+  { nameAr: 'معاملات فورييه المركبة Cₙ', math: 'C_n = \\dfrac{1}{T}\\int_{-T/2}^{T/2} p(t) e^{-j2\\pi n f_s t}\\,dt' },
+  { nameAr: 'نصف المجال: Cosine Series', math: 'a_0 = \\dfrac{1}{\\pi}\\int_0^{\\pi} f\\,dx,\\quad a_n = \\dfrac{2}{\\pi}\\int_0^{\\pi} f\\cos nx\\,dx,\\quad b_n = 0' },
+  { nameAr: 'نصف المجال: Sine Series', math: 'b_n = \\dfrac{2}{\\pi}\\int_0^{\\pi} f\\sin nx\\,dx,\\quad a_0 = a_n = 0' },
+  { nameAr: 'تحويل فورييه المركب وعكسه', math: '\\hat{f}(k) = \\int_{-\\infty}^{\\infty} f(x)e^{-2\\pi ikx}\\,dx,\\quad f(x) = \\int_{-\\infty}^{\\infty} \\hat{f}(k)e^{2\\pi ikx}\\,dk' },
+  { nameAr: 'نظرية المشتقة (5/6 امتحانات!)', math: '\\mathcal{F}_x[f^{(n)}(x)](k) = (2\\pi i k)^n \\mathcal{F}_x[f(x)](k)' },
+  { nameAr: 'نظرية العزوم Uₙ', math: 'U_n = \\int_{-\\infty}^{\\infty} x^n f(x)\\,dx = \\dfrac{F^{(n)}(0)}{(-2\\pi i)^n}' },
+  { nameAr: 'تحويل cos(2πk₀x) و sin(2πk₀x)', math: '\\mathcal{F}[\\cos 2\\pi k_0 x] = \\tfrac{1}{2}[\\delta(k-k_0)+\\delta(k+k_0)],\\quad \\mathcal{F}[\\sin 2\\pi k_0 x] = \\tfrac{1}{2i}[\\delta(k-k_0)-\\delta(k+k_0)]' },
+];
+
 export const MISSING_UNIT_EXAMS: MissingExamItem[] = [
-  { id: 'fs-c', unitId: 'fourier-series', code: 'Q2(c)', titleAr: 'متسلسلة جيب التمام لـ f(x)=x على [0, π]', math: 'f(x) = x, \\; x \\in [0, \\pi]', repeatCount: 3, source: '2016–17, 2019–20, 2022–23' },
-  { id: 'fs-d', unitId: 'fourier-series', code: 'Q2(d)', titleAr: 'متسلسلة جيب التمام لـ f(x)=x² على [0, π]', math: 'f(x) = x^2, \\; x \\in [0, \\pi]', repeatCount: 1, source: '2021–22' },
-  { id: 'fs-e', unitId: 'fourier-series', code: 'Q2(e)', titleAr: 'متسلسلة الجيب لـ f(x)=cos(x) على [0, π]', math: 'f(x) = \\cos(x), \\; x \\in [0, \\pi]', repeatCount: 1, source: '2020–21 Bio' },
-  { id: 'fs-f', unitId: 'fourier-series', code: 'Q2(f)', titleAr: 'متسلسلة فورييه لـ f(x)=x على [-π, π]', math: 'f(x) = x, \\; -\\pi \\le x \\le \\pi', repeatCount: 1, source: '2020–21 (11 Jan)' },
-  { id: 'fs-g', unitId: 'fourier-series', code: 'Q2(g)', titleAr: 'متسلسلة فورييه لـ f(x)=x² على [-π, π]', math: 'f(x) = x^2, \\; -\\pi \\le x \\le \\pi', repeatCount: 1, source: 'تجميعة 2016–2026' },
-  { id: 'fs-h', unitId: 'fourier-series', code: 'Q2(h)', titleAr: 'متسلسلة فورييه لدالة الخطوة (0 ثم π)', math: 'f(x) = \\begin{cases} 0, & -\\pi \\le x < 0 \\\\ \\pi, & 0 \\le x \\le \\pi \\end{cases}', repeatCount: 3, source: '2019–20, 2020–21, 2021–22' },
-  { id: 'ft-a', unitId: 'fourier-transform', code: 'Q3(a)', titleAr: 'برهان نظرية المشتقة لتحويل فورييه (الأكثر تكراراً!)', math: '\\mathcal{F}_x[f^{(n)}(x)](k) = (2\\pi i k)^n \\mathcal{F}_x[f(x)](k)', repeatCount: 5, source: '5 من أصل 6 امتحانات!' },
-  { id: 'ft-b', unitId: 'fourier-transform', code: 'Q3(b)', titleAr: 'برهان العزوم Uₙ باستخدام تحويل فورييه', math: 'Uₙ = \\dfrac{F^{(n)}(0)}{(-2\\pi i)^n}', repeatCount: 1, source: '2020–21 Bio' },
   { id: 'z-a', unitId: 'z-transform', code: 'Q4(a)', titleAr: 'تحويل Z لمتتابعة الوحدة u(n)', math: 'x(nT) = u(n)', repeatCount: 1, source: '2019–20' },
-  { id: 'z-b', unitId: 'z-transform', code: 'Q4(b–c)', titleAr: 'تحويل Z للمتتابعة الأسية e⁻ᵃⁿᵀ و e⁻²ᵃⁿᵀ', math: 'X(nT) = e⁻ᵃⁿᵀ = K^n', repeatCount: 3, source: '2016–17, 2021–22, 2022–23' },
+  { id: 'z-b', unitId: 'z-transform', code: 'Q4(b–c)', titleAr: 'تحويل Z للمتتابعة الأسية e⁻ᵃⁿᵀ و e⁻²ᵃⁿᵀ', math: 'X(nT) = e^{-anT} = K^n', repeatCount: 3, source: '2016–17, 2021–22, 2022–23' },
   { id: 'z-d', unitId: 'z-transform', code: 'Q4(d)', titleAr: 'تحويل Z باستخدام Symbolic Toolbox في MATLAB', math: 'X(nT) = a^n \\cos\\left(\\dfrac{n\\pi}{2}\\right)', repeatCount: 3, source: '2016–17, 2021–22, 2022–23' },
 ];

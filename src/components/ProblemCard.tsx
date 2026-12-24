@@ -20,12 +20,15 @@ interface ProblemCardProps {
   defaultOpen?: boolean;
 }
 
-const CATEGORY_LABEL: Record<SolvedProblem['category'], string> = {
-  'exam-forward': 'سؤال امتحان — تحويل لابلاس',
-  'exam-inverse': 'سؤال امتحان — عكسي',
-  'lecture-example': 'مثال محاضرة',
-  'extra-practice': 'تدريب إضافي',
-};
+function getCategoryLabel(problem: SolvedProblem): string {
+  if (problem.category === 'lecture-example') return 'مثال محاضرة';
+  if (problem.category === 'extra-practice') return 'تدريب إضافي';
+  if (problem.category === 'exam-inverse') return 'سؤال امتحان — عكسي';
+  if (problem.unitId === 'fourier-series') return 'سؤال امتحان — متسلسلة فورييه';
+  if (problem.unitId === 'fourier-transform') return 'سؤال امتحان — تحويل فورييه';
+  if (problem.unitId === 'z-transform') return 'سؤال امتحان — تحويل Z';
+  return 'سؤال امتحان — تحويل لابلاس';
+}
 
 export function ProblemCard({
   problem,
@@ -55,7 +58,7 @@ export function ProblemCard({
               {problem.code}
             </span>
             <span className="rounded-full bg-slate-200/80 px-2.5 py-0.5 text-[11px] font-medium text-slate-700 dark:bg-ink-800 dark:text-slate-300">
-              {CATEGORY_LABEL[problem.category]}
+              {getCategoryLabel(problem)}
             </span>
             {problem.repeatCount && problem.repeatCount >= 2 && (
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">

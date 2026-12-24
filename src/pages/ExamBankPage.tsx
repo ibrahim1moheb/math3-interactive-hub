@@ -2,11 +2,14 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, Flame, Search } from 'lucide-react';
 import { LAPLACE_PROBLEMS, getLaplaceStats } from '../data/problems/laplaceProblems';
+import { FOURIER_PROBLEMS, getFourierStats } from '../data/problems/fourierProblems';
 import { MISSING_UNIT_EXAMS } from '../data/formulas';
 import { ProblemCard } from '../components/ProblemCard';
 import { MathTex } from '../components/Math';
 import { BidiText } from '../components/BidiText';
-import type { ProblemCategory } from '../types/curriculum';
+import type { ProblemCategory, UnitId } from '../types/curriculum';
+
+const ALL_PROBLEMS = [...LAPLACE_PROBLEMS, ...FOURIER_PROBLEMS];
 
 interface ExamBankPageProps {
   masteredIds: string[];
@@ -14,11 +17,16 @@ interface ExamBankPageProps {
 }
 
 export function ExamBankPage({ masteredIds, onToggleMastered }: ExamBankPageProps) {
+  const [unitFilter, setUnitFilter] = useState<'all' | UnitId>('all');
   const [category, setCategory] = useState<'all' | ProblemCategory | 'unmastered' | 'frequent'>('all');
   const [query, setQuery] = useState('');
-  const stats = getLaplaceStats();
+  const lapStats = getLaplaceStats();
+  const fStats = getFourierStats();
+  const totalExam = lapStats.examTotal + fStats.examTotal;
+  const totalAll = ALL_PROBLEMS.length;
 
-  const filtered = LAPLACE_PROBLEMS.filter((p) => {
+  const filtered = ALL_PROBLEMS.filter((p) => {
+    if (unitFilter !== 'all' && p.unitId !== unitFilter) return false;
     if (category === 'unmastered' && masteredIds.includes(p.id)) return false;
     if (category === 'frequent' && !(p.repeatCount && p.repeatCount >= 2)) return false;
     if (
@@ -51,12 +59,35 @@ export function ExamBankPage({ masteredIds, onToggleMastered }: ExamBankPageProp
               بنك الأسئلة والامتحانات السابقة (<span dir="ltr" className="math-ltr inline-block whitespace-nowrap">2016–2026</span>)
             </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              جميع أسئلة <strong className="text-emerald-600 dark:text-emerald-400">تحويلات لابلاس الـ {stats.examTotal}</strong> محلولة بالكامل ومُتحقَّق منها رياضياً + {stats.lecture} أمثلة محاضرة + {stats.extra} تدريب إضافي.
+              جميع أسئلة <strong className="text-emerald-600 dark:text-emerald-400">لابلاس ({lapStats.examTotal}) + فورييه ({fStats.examTotal}) = {totalExam} سؤال امتحان</strong> محلولة بالكامل ومُتحقَّق منها رياضياً + أمثلة وتدريبات (إجمالي {totalAll} مسألة).
             </p>
           </div>
           <span className="rounded-full bg-emerald-500/15 px-3 py-1 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300">
-            أتقنت {masteredIds.length} / {stats.total}
+            أتقنت {masteredIds.length} / {totalAll}
           </span>
+        </div>
+
+        {/* Unit Filter Tabs */}
+        <div className="flex flex-wrap gap-1.5">
+          {([
+            ['all', `جميع الوحدات (${totalAll})`],
+            ['laplace', `لابلاس (${lapStats.total})`],
+            ['fourier-series', `متسلسلات فورييه (${FOURIER_PROBLEMS.filter((p) => p.unitId === 'fourier-series').length})`],
+            ['fourier-transform', `تحويل فورييه (${FOURIER_PROBLEMS.filter((p) => p.unitId === 'fourier-transform').length})`],
+          ] as const).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setUnitFilter(key)}
+              className={`rounded-full px-3 py-1 text-xs font-bold transition ${
+                unitFilter === key
+                  ? 'bg-violet-500 text-white'
+                  : 'border border-slate-200 bg-white/80 text-slate-700 hover:border-violet-400 dark:border-slate-800 dark:bg-ink-900 dark:text-slate-300'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
 
         {/* Search + Filter */}
@@ -67,7 +98,7 @@ export function ExamBankPage({ masteredIds, onToggleMastered }: ExamBankPageProp
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="ابحث بكود السؤال (مثل 1(b)(iii)) أو sinh أو كسور جزئية..."
+              placeholder="ابحث بكود السؤال (مثل Q3(a) أو 1(b)(iii)) أو sinh أو فورييه..."
               className="w-full rounded-xl border border-slate-300 bg-white py-2 pr-9 pl-3 text-xs text-slate-800 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-ink-950 dark:text-slate-100"
             />
           </div>
@@ -75,12 +106,12 @@ export function ExamBankPage({ masteredIds, onToggleMastered }: ExamBankPageProp
 
         <div className="flex flex-wrap gap-1.5">
           {([
-            ['all', `الكل (${stats.total})`],
-            ['exam-forward', `امتحان: أمامي 1(a) (${stats.examForward})`],
-            ['exam-inverse', `امتحان: عكسي 1(b) (${stats.examInverse})`],
+            ['all', 'الكل'],
+            ['exam-forward', 'امتحان: أمامي / براهين'],
+            ['exam-inverse', `امتحان: عكسي 1(b) (${lapStats.examInverse})`],
             ['frequent', 'الأكثر تكراراً 🔥'],
-            ['lecture-example', `أمثلة المحاضرة (${stats.lecture})`],
-            ['extra-practice', `تدريب إضافي (${stats.extra})`],
+            ['lecture-example', 'أمثلة المحاضرة'],
+            ['extra-practice', 'تدريب إضافي'],
             ['unmastered', 'لم أتقنها بعد'],
           ] as const).map(([key, label]) => (
             <button
@@ -99,13 +130,13 @@ export function ExamBankPage({ masteredIds, onToggleMastered }: ExamBankPageProp
         </div>
       </header>
 
-      {/* Solved Laplace Problems */}
+      {/* Solved Problems */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-            أسئلة تحويلات لابلاس المحلولة ({filtered.length})
+            الأسئلة المحلولة بالكامل ({filtered.length})
           </h2>
-          <span className="badge-complete">✅ متاح ومحلول بالكامل</span>
+          <span className="badge-complete">✅ لابلاس + فورييه مكتملان</span>
         </div>
 
         {filtered.length === 0 ? (
