@@ -38,6 +38,9 @@ export function App() {
   const [completedLessons, setCompletedLessons] = useState<string[]>(() =>
     loadList('math3-completed-lessons'),
   );
+  const [completedSections, setCompletedSections] = useState<string[]>(() =>
+    loadList('math3-completed-sections'),
+  );
   const [masteredIds, setMasteredIds] = useState<string[]>(() =>
     loadList('math3-mastered-problems'),
   );
@@ -56,6 +59,18 @@ export function App() {
       const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
       try {
         localStorage.setItem('math3-completed-lessons', JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
+
+  const toggleSectionComplete = (key: string) => {
+    setCompletedSections((prev) => {
+      const next = prev.includes(key) ? prev.filter((x) => x !== key) : [...prev, key];
+      try {
+        localStorage.setItem('math3-completed-sections', JSON.stringify(next));
       } catch {
         // ignore
       }
@@ -94,6 +109,8 @@ export function App() {
               <LessonPage
                 completedLessons={completedLessons}
                 onToggleLessonComplete={toggleLessonComplete}
+                completedSections={completedSections}
+                onToggleSectionComplete={toggleSectionComplete}
                 masteredIds={masteredIds}
                 onToggleMastered={toggleMastered}
               />

@@ -25,6 +25,8 @@ import { BidiText } from '../components/BidiText';
 interface LessonPageProps {
   completedLessons: string[];
   onToggleLessonComplete: (id: string) => void;
+  completedSections: string[];
+  onToggleSectionComplete: (key: string) => void;
   masteredIds: string[];
   onToggleMastered: (id: string) => void;
 }
@@ -32,6 +34,8 @@ interface LessonPageProps {
 export function LessonPage({
   completedLessons,
   onToggleLessonComplete,
+  completedSections,
+  onToggleSectionComplete,
   masteredIds,
   onToggleMastered,
 }: LessonPageProps) {
@@ -144,6 +148,12 @@ export function LessonPage({
   }
 
   const youtubeList = getYoutubeByIds(content.youtubeIds);
+  const doneSectionsCount = content.sections.filter((sec) =>
+    completedSections.includes(`${lesson.id}:${sec.id}`),
+  ).length;
+  const totalSectionsCount = content.sections.length;
+  const sectionPct =
+    totalSectionsCount > 0 ? Math.round((doneSectionsCount / totalSectionsCount) * 100) : 0;
 
   // COMPLETE LESSON VIEW
   return (
@@ -191,44 +201,98 @@ export function LessonPage({
           <BidiText text={content.bigIdeaAr} />
         </div>
 
-        {/* Section Quick Jump */}
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {content.sections.map((sec) => (
-            <a
-              key={sec.id}
-              href={`#${sec.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById(sec.id)?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="rounded-full border border-slate-200 bg-white/80 px-3 py-1 text-xs font-medium text-slate-700 transition hover:border-sky-400 hover:text-sky-600 dark:border-slate-800 dark:bg-ink-950 dark:text-slate-300"
-            >
-              {sec.titleAr}
-            </a>
-          ))}
+        {/* Section Quick Jump & Completion Status */}
+        <div className="mt-4 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-semibold text-slate-600 dark:text-slate-300">
+              حالة إكمال العناوين داخل الدرس:
+            </span>
+            <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+              {doneSectionsCount} / {totalSectionsCount} ({sectionPct}%)
+            </span>
+          </div>
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-ink-800">
+            <div
+              className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+              style={{ width: `${sectionPct}%` }}
+            />
+          </div>
+          <div className="flex flex-wrap gap-1.5 pt-0.5">
+            {content.sections.map((sec) => {
+              const secDone = completedSections.includes(`${lesson.id}:${sec.id}`);
+              return (
+                <a
+                  key={sec.id}
+                  href={`#${sec.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById(sec.id)?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition ${
+                    secDone
+                      ? 'border-emerald-500/45 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                      : 'border-slate-200 bg-white/80 text-slate-700 hover:border-sky-400 hover:text-sky-600 dark:border-slate-800 dark:bg-ink-950 dark:text-slate-300'
+                  }`}
+                >
+                  <CheckCircle2
+                    className={`h-3.5 w-3.5 ${
+                      secDone ? 'text-emerald-500' : 'text-slate-400 dark:text-slate-500'
+                    }`}
+                  />
+                  <span>{sec.titleAr}</span>
+                </a>
+              );
+            })}
+          </div>
         </div>
       </header>
 
       {/* Sections */}
-      {content.sections.map((sec) => (
-        <section key={sec.id} id={sec.id} className="scroll-mt-20 space-y-4">
-          <div className="flex flex-wrap items-center gap-2 border-b border-slate-200/80 pb-2 dark:border-slate-800">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">{sec.titleAr}</h2>
-            {sec.badge && (
-              <span className="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300">
-                {sec.badge}
-              </span>
-            )}
-          </div>
+      {content.sections.map((sec) => {
+        const secKey = `${lesson.id}:${sec.id}`;
+        const secDone = completedSections.includes(secKey);
+        return (
+          <section key={sec.id} id={sec.id} className="scroll-mt-20 space-y-4">
+            <div
+              className={`flex flex-wrap items-center justify-between gap-2 border-b pb-2 transition ${
+                secDone
+                  ? 'border-emerald-500/45'
+                  : 'border-slate-200/80 dark:border-slate-800'
+              }`}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white">{sec.titleAr}</h2>
+                {sec.badge && (
+                  <span className="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300">
+                    {sec.badge}
+                  </span>
+                )}
+              </div>
 
-          <LessonBlocks
-            blocks={sec.blocks}
-            allProblems={ALL_PROBLEMS}
-            masteredIds={masteredIds}
-            onToggleMastered={onToggleMastered}
-          />
-        </section>
-      ))}
+              <button
+                type="button"
+                onClick={() => onToggleSectionComplete(secKey)}
+                aria-pressed={secDone}
+                className={`no-print inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition ${
+                  secDone
+                    ? 'bg-emerald-500/20 text-emerald-700 ring-1 ring-inset ring-emerald-500/40 dark:text-emerald-300'
+                    : 'border border-slate-300/80 text-slate-600 hover:border-emerald-500 hover:text-emerald-600 dark:border-slate-700 dark:text-slate-300 dark:hover:text-emerald-300'
+                }`}
+              >
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                {secDone ? 'مكتمل ✓' : 'غير مكتمل'}
+              </button>
+            </div>
+
+            <LessonBlocks
+              blocks={sec.blocks}
+              allProblems={ALL_PROBLEMS}
+              masteredIds={masteredIds}
+              onToggleMastered={onToggleMastered}
+            />
+          </section>
+        );
+      })}
 
       {/* YouTube Recommendations */}
       <YoutubeSection resources={youtubeList} />
