@@ -6,6 +6,7 @@ import { LessonPage } from './pages/LessonPage';
 import { LaplaceLabPage } from './pages/LaplaceLabPage';
 import { ExamBankPage } from './pages/ExamBankPage';
 import { FormulaSheetPage } from './pages/FormulaSheetPage';
+import { ExamNightSurprisePage } from './pages/ExamNightSurprisePage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -104,6 +105,7 @@ export function App() {
             element={<ExamBankPage masteredIds={masteredIds} onToggleMastered={toggleMastered} />}
           />
           <Route path="/formula-sheet" element={<FormulaSheetPage />} />
+          <Route path="/surprise" element={<ExamNightSurprisePage />} />
           <Route
             path="*"
             element={<HomePage completedLessons={completedLessons} masteredIds={masteredIds} />}

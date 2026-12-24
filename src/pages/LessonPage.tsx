@@ -14,9 +14,10 @@ import { LESSONS, getLessonById, getUnitById } from '../data/curriculum';
 import { getLessonContent } from '../data/lessons';
 import { LAPLACE_PROBLEMS } from '../data/problems/laplaceProblems';
 import { FOURIER_PROBLEMS } from '../data/problems/fourierProblems';
+import { Z_TRANSFORM_PROBLEMS } from '../data/problems/zTransformProblems';
 import { getYoutubeByIds } from '../data/youtube';
 
-const ALL_PROBLEMS = [...LAPLACE_PROBLEMS, ...FOURIER_PROBLEMS];
+const ALL_PROBLEMS = [...LAPLACE_PROBLEMS, ...FOURIER_PROBLEMS, ...Z_TRANSFORM_PROBLEMS];
 import { LessonBlocks } from '../components/LessonBlocks';
 import { YoutubeSection } from '../components/YoutubeSection';
 import { BidiText } from '../components/BidiText';

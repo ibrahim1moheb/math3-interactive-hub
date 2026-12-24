@@ -7,6 +7,8 @@ import { fourierSeriesBasicsContent } from './fourierSeriesBasics';
 import { fourierSeriesHalfRangeContent } from './fourierSeriesHalfRange';
 import { fourierTransformBasicsContent } from './fourierTransformBasics';
 import { fourierTransformProofsContent } from './fourierTransformProofs';
+import { samplingDiscreteContent } from './samplingDiscrete';
+import { zTransformCoreContent } from './zTransformCore';
 
 export const LESSON_CONTENT_MAP: Record<string, LessonContent> = {
   'math-toolbox': mathToolboxContent,
@@ -17,6 +19,8 @@ export const LESSON_CONTENT_MAP: Record<string, LessonContent> = {
   'fourier-series-half-range': fourierSeriesHalfRangeContent,
   'fourier-transform-basics': fourierTransformBasicsContent,
   'fourier-transform-proofs': fourierTransformProofsContent,
+  'sampling-discrete': samplingDiscreteContent,
+  'z-transform-core': zTransformCoreContent,
 };
 
 export function getLessonContent(lessonId: string): LessonContent | undefined {

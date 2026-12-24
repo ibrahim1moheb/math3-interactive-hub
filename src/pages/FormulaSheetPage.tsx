@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Printer, Search } from 'lucide-react';
-import { FOURIER_FORMULAS, GLOSSARY, LAPLACE_PROPERTIES, LAPLACE_TEN_RULES } from '../data/formulas';
+import { FOURIER_FORMULAS, GLOSSARY, LAPLACE_PROPERTIES, LAPLACE_TEN_RULES, Z_TRANSFORM_FORMULAS } from '../data/formulas';
 import { MathTex } from '../components/Math';
 
 export function FormulaSheetPage() {
@@ -106,17 +106,24 @@ export function FormulaSheetPage() {
         </div>
       </section>
 
-      {/* Missing sheets notice */}
-      <section className="glass-card border-dashed border-rose-500/35 p-5">
-        <div className="mb-1 flex items-center gap-2">
-          <span className="badge-missing">⏳ قريباً بالطلب</span>
-          <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">
-            ورقة قوانين تحويل Z وأخذ العينات
-          </h3>
+      {/* Z-Transform Formulas */}
+      <section className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            قوانين تحويل Z وأخذ العينات
+          </h2>
+          <span className="badge-complete">✅ مكتمل</span>
         </div>
-        <p className="text-xs leading-6 text-slate-600 dark:text-slate-400">
-          تبقّى فقط جدول تحويل Z وأوامر MATLAB الرمزية؛ وسيُضاف تلقائياً فور طلبك للدرس الأخير!
-        </p>
+        <div className="grid gap-3 md:grid-cols-2">
+          {Z_TRANSFORM_FORMULAS.map((prop, idx) => (
+            <div key={idx} className="glass-card p-4">
+              <div className="mb-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                {prop.nameAr}
+              </div>
+              <MathTex tex={prop.math} display copyable className="my-1" />
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Glossary */}

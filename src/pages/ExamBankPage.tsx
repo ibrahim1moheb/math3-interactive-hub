@@ -3,13 +3,14 @@ import { Link } from 'react-router-dom';
 import { Clock, Flame, Search } from 'lucide-react';
 import { LAPLACE_PROBLEMS, getLaplaceStats } from '../data/problems/laplaceProblems';
 import { FOURIER_PROBLEMS, getFourierStats } from '../data/problems/fourierProblems';
+import { Z_TRANSFORM_PROBLEMS, getZStats } from '../data/problems/zTransformProblems';
 import { MISSING_UNIT_EXAMS } from '../data/formulas';
 import { ProblemCard } from '../components/ProblemCard';
 import { MathTex } from '../components/Math';
 import { BidiText } from '../components/BidiText';
 import type { ProblemCategory, UnitId } from '../types/curriculum';
 
-const ALL_PROBLEMS = [...LAPLACE_PROBLEMS, ...FOURIER_PROBLEMS];
+const ALL_PROBLEMS = [...LAPLACE_PROBLEMS, ...FOURIER_PROBLEMS, ...Z_TRANSFORM_PROBLEMS];
 
 interface ExamBankPageProps {
   masteredIds: string[];
@@ -22,7 +23,8 @@ export function ExamBankPage({ masteredIds, onToggleMastered }: ExamBankPageProp
   const [query, setQuery] = useState('');
   const lapStats = getLaplaceStats();
   const fStats = getFourierStats();
-  const totalExam = lapStats.examTotal + fStats.examTotal;
+  const zStats = getZStats();
+  const totalExam = lapStats.examTotal + fStats.examTotal + zStats.examTotal;
   const totalAll = ALL_PROBLEMS.length;
 
   const filtered = ALL_PROBLEMS.filter((p) => {
@@ -59,7 +61,7 @@ export function ExamBankPage({ masteredIds, onToggleMastered }: ExamBankPageProp
               بنك الأسئلة والامتحانات السابقة (<span dir="ltr" className="math-ltr inline-block whitespace-nowrap">2016–2026</span>)
             </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              جميع أسئلة <strong className="text-emerald-600 dark:text-emerald-400">لابلاس ({lapStats.examTotal}) + فورييه ({fStats.examTotal}) = {totalExam} سؤال امتحان</strong> محلولة بالكامل ومُتحقَّق منها رياضياً + أمثلة وتدريبات (إجمالي {totalAll} مسألة).
+              جميع أسئلة <strong className="text-emerald-600 dark:text-emerald-400">لابلاس ({lapStats.examTotal}) + فورييه ({fStats.examTotal}) + تحويل Z ({zStats.examTotal}) = {totalExam} سؤال امتحان</strong> محلولة بالكامل ومُتحقَّق منها رياضياً + أمثلة وتدريبات (إجمالي {totalAll} مسألة).
             </p>
           </div>
           <span className="rounded-full bg-emerald-500/15 px-3 py-1 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300">
@@ -74,6 +76,7 @@ export function ExamBankPage({ masteredIds, onToggleMastered }: ExamBankPageProp
             ['laplace', `لابلاس (${lapStats.total})`],
             ['fourier-series', `متسلسلات فورييه (${FOURIER_PROBLEMS.filter((p) => p.unitId === 'fourier-series').length})`],
             ['fourier-transform', `تحويل فورييه (${FOURIER_PROBLEMS.filter((p) => p.unitId === 'fourier-transform').length})`],
+            ['z-transform', `تحويل Z (${zStats.total})`],
           ] as const).map(([key, label]) => (
             <button
               key={key}
@@ -136,7 +139,7 @@ export function ExamBankPage({ masteredIds, onToggleMastered }: ExamBankPageProp
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
             الأسئلة المحلولة بالكامل ({filtered.length})
           </h2>
-          <span className="badge-complete">✅ لابلاس + فورييه مكتملان</span>
+          <span className="badge-complete">✅ جميع الوحدات مكتملة 100%</span>
         </div>
 
         {filtered.length === 0 ? (
@@ -157,61 +160,57 @@ export function ExamBankPage({ masteredIds, onToggleMastered }: ExamBankPageProp
         )}
       </section>
 
-      {/* Missing Units Exam Preview */}
-      <section className="space-y-4 pt-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-6 dark:border-slate-800">
-          <div>
-            <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
-              <Clock className="h-5 w-5 text-rose-500" />
-              أسئلة الوحدات الناقصة (ستُحل فور طلب كل درس)
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              معروضة هنا حتى تعرف بالضبط ما الذي ينقص بنك الامتحانات وما ترتيبه بالأولوية.
-            </p>
-          </div>
-          <span className="badge-missing">⏳ ناقص — بالطلب</span>
-        </div>
-
-        <div className="grid gap-3 md:grid-cols-2">
-          {MISSING_UNIT_EXAMS.map((item) => (
-            <div
-              key={item.id}
-              className="glass-card border-dashed border-rose-500/35 p-4"
-            >
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5">
-                  <span className="rounded-lg bg-rose-500/15 px-2 py-0.5 font-mono text-[11px] font-bold text-rose-700 dark:text-rose-300" dir="ltr">
-                    {item.code}
-                  </span>
-                  {item.repeatCount >= 3 && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
-                      <Flame className="h-2.5 w-2.5" />
-                      تكرر {item.repeatCount}/6
-                    </span>
-                  )}
-                </div>
-                <span className="text-[11px] text-slate-500"><BidiText text={item.source} /></span>
-              </div>
-              <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">
-                <BidiText text={item.titleAr} />
-              </h3>
-              {item.math && <MathTex tex={item.math} display className="my-2 text-sm" />}
-              <Link
-                to={
-                  item.unitId === 'fourier-series'
-                    ? '/lesson/fourier-series-half-range'
-                    : item.unitId === 'fourier-transform'
-                      ? '/lesson/fourier-transform-proofs'
-                      : '/lesson/z-transform-core'
-                }
-                className="text-xs font-semibold text-rose-500 hover:underline"
-              >
-                عرض مخطط الدرس الناقص ←
-              </Link>
+      {/* Missing Units Exam Preview (hidden once 100% complete) */}
+      {MISSING_UNIT_EXAMS.length > 0 && (
+        <section className="space-y-4 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-6 dark:border-slate-800">
+            <div>
+              <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
+                <Clock className="h-5 w-5 text-rose-500" />
+                أسئلة الوحدات الناقصة (ستُحل فور طلب كل درس)
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                معروضة هنا حتى تعرف بالضبط ما الذي ينقص بنك الامتحانات وما ترتيبه بالأولوية.
+              </p>
             </div>
-          ))}
-        </div>
-      </section>
+            <span className="badge-missing">⏳ ناقص — بالطلب</span>
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-2">
+            {MISSING_UNIT_EXAMS.map((item) => (
+              <div
+                key={item.id}
+                className="glass-card border-dashed border-rose-500/35 p-4"
+              >
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5">
+                    <span className="rounded-lg bg-rose-500/15 px-2 py-0.5 font-mono text-[11px] font-bold text-rose-700 dark:text-rose-300" dir="ltr">
+                      {item.code}
+                    </span>
+                    {item.repeatCount >= 3 && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                        <Flame className="h-2.5 w-2.5" />
+                        تكرر {item.repeatCount}/6
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-[11px] text-slate-500"><BidiText text={item.source} /></span>
+                </div>
+                <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                  <BidiText text={item.titleAr} />
+                </h3>
+                {item.math && <MathTex tex={item.math} display className="my-2 text-sm" />}
+                <Link
+                  to="/lesson/z-transform-core"
+                  className="text-xs font-semibold text-rose-500 hover:underline"
+                >
+                  عرض مخطط الدرس الناقص ←
+                </Link>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

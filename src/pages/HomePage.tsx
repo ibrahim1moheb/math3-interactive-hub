@@ -15,6 +15,7 @@ import { LESSONS, UNITS, getCurriculumStats } from '../data/curriculum';
 import { EXAM_FREQUENCY_DATA } from '../data/formulas';
 import { getLaplaceStats } from '../data/problems/laplaceProblems';
 import { getFourierStats } from '../data/problems/fourierProblems';
+import { getZStats } from '../data/problems/zTransformProblems';
 
 interface HomePageProps {
   completedLessons: string[];
@@ -26,8 +27,9 @@ export function HomePage({ completedLessons, masteredIds }: HomePageProps) {
   const stats = getCurriculumStats();
   const laplaceStats = getLaplaceStats();
   const fourierStats = getFourierStats();
-  const totalExamSolved = laplaceStats.examTotal + fourierStats.examTotal;
-  const totalProblemsSolved = laplaceStats.total + fourierStats.total;
+  const zStats = getZStats();
+  const totalExamSolved = laplaceStats.examTotal + fourierStats.examTotal + zStats.examTotal;
+  const totalProblemsSolved = laplaceStats.total + fourierStats.total + zStats.total;
 
   const visibleLessons = LESSONS.filter((l) => {
     if (unitFilter === 'complete') return l.status === 'complete';
@@ -47,7 +49,7 @@ export function HomePage({ completedLessons, masteredIds }: HomePageProps) {
         <div className="relative space-y-4">
           <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300">
             <Sparkles className="h-3.5 w-3.5" />
-            منصة قابلة للتوسعة — مكتمل الآن: لابلاس + فورييه (تبقّى تحويل Z فقط!)
+            🎉 مكتمل 100% — لابلاس + فورييه + تحويل Z جاهزون بالكامل!
           </div>
 
           <h1 className="text-2xl font-bold leading-snug text-slate-900 sm:text-4xl dark:text-white">
@@ -81,6 +83,13 @@ export function HomePage({ completedLessons, masteredIds }: HomePageProps) {
               <ClipboardList className="h-4 w-4" />
               بنك الأسئلة ({totalExamSolved} سؤال امتحان)
             </Link>
+            <Link
+              to="/surprise"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-amber-500 to-rose-500 px-4 py-2.5 text-sm font-bold text-white shadow-lg transition hover:brightness-110"
+            >
+              <Sparkles className="h-4 w-4" />
+              افتح المفاجأة: ليلة الامتحان
+            </Link>
           </div>
         </div>
       </section>
@@ -112,7 +121,7 @@ export function HomePage({ completedLessons, masteredIds }: HomePageProps) {
             <span className="font-mono text-3xl font-bold text-rose-600 dark:text-rose-400">
               {stats.missing}
             </span>
-            <span className="text-xs text-slate-500">تحويل Z وأخذ العينات</span>
+            <span className="text-xs text-slate-500">لا يوجد دروس ناقصة!</span>
           </div>
           <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
             اطلب عنوان أي درس ناقص لإضافته مباشرة.
@@ -131,7 +140,7 @@ export function HomePage({ completedLessons, masteredIds }: HomePageProps) {
             <span className="text-xs text-slate-500">({totalExamSolved} سؤال امتحان)</span>
           </div>
           <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
-            {laplaceStats.examTotal} لابلاس + {fourierStats.examTotal} فورييه + تدريبات.
+            {laplaceStats.examTotal} لابلاس + {fourierStats.examTotal} فورييه + {zStats.examTotal} زد + تدريبات.
           </p>
         </div>
 

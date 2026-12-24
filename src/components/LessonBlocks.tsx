@@ -7,6 +7,8 @@ import { LaplaceSurface3D } from './visuals/LaplaceSurface3D';
 import { DampingHelix3D } from './visuals/DampingHelix3D';
 import { FourierHarmonics2D } from './visuals/FourierHarmonics2D';
 import { FourierWaves3D } from './visuals/FourierWaves3D';
+import { SamplingPlot2D } from './visuals/SamplingPlot2D';
+import { ZPlane3D } from './visuals/ZPlane3D';
 import { BidiText } from './BidiText';
 
 interface LessonBlocksProps {
@@ -342,6 +344,30 @@ export function LessonBlocks({
                   </h4>
                 )}
                 <FourierWaves3D />
+              </div>
+            );
+
+          case 'embed-sampling-plot':
+            return (
+              <div key={idx} className="space-y-2">
+                {block.title && (
+                  <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                    {block.title}
+                  </h4>
+                )}
+                <SamplingPlot2D />
+              </div>
+            );
+
+          case 'embed-zplane-3d':
+            return (
+              <div key={idx} className="space-y-2">
+                {block.title && (
+                  <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                    {block.title}
+                  </h4>
+                )}
+                <ZPlane3D />
               </div>
             );
 

@@ -51,6 +51,8 @@ export type BlockKind =
   | 'embed-inverse-plot'
   | 'embed-fourier-harmonics'
   | 'embed-fourier-3d'
+  | 'embed-sampling-plot'
+  | 'embed-zplane-3d'
   | 'problems-ref';
 
 export interface LessonBlock {

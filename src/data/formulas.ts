@@ -61,8 +61,8 @@ export const EXAM_FREQUENCY_DATA = [
   { label: 'لابلاس: e³ᵗ + cos(6t) - e³ᵗcos(6t)', count: 3, status: 'complete' as const },
   { label: 'متسلسلة جيب التمام لـ x', count: 3, status: 'complete' as const },
   { label: 'متسلسلة فورييه لدالة الخطوة', count: 3, status: 'complete' as const },
-  { label: 'تحويل Z للمتتابعة الأسية', count: 3, status: 'missing' as const },
-  { label: 'تحويل Z لـ aⁿ cos(nπ/2)', count: 3, status: 'missing' as const },
+  { label: 'تحويل Z للمتتابعة الأسية', count: 3, status: 'complete' as const },
+  { label: 'تحويل Z لـ aⁿ cos(nπ/2)', count: 3, status: 'complete' as const },
   { label: 'MCQ لابلاس: t cosh(3t)', count: 3, status: 'complete' as const },
   { label: 'لابلاس: tⁿ (مع البرهان)', count: 2, status: 'complete' as const },
   { label: 'MCQ لابلاس: t² sinh(2t)', count: 2, status: 'complete' as const },
@@ -80,8 +80,15 @@ export const FOURIER_FORMULAS = [
   { nameAr: 'تحويل cos(2πk₀x) و sin(2πk₀x)', math: '\\mathcal{F}[\\cos 2\\pi k_0 x] = \\tfrac{1}{2}[\\delta(k-k_0)+\\delta(k+k_0)],\\quad \\mathcal{F}[\\sin 2\\pi k_0 x] = \\tfrac{1}{2i}[\\delta(k-k_0)-\\delta(k+k_0)]' },
 ];
 
-export const MISSING_UNIT_EXAMS: MissingExamItem[] = [
-  { id: 'z-a', unitId: 'z-transform', code: 'Q4(a)', titleAr: 'تحويل Z لمتتابعة الوحدة u(n)', math: 'x(nT) = u(n)', repeatCount: 1, source: '2019–20' },
-  { id: 'z-b', unitId: 'z-transform', code: 'Q4(b–c)', titleAr: 'تحويل Z للمتتابعة الأسية e⁻ᵃⁿᵀ و e⁻²ᵃⁿᵀ', math: 'X(nT) = e^{-anT} = K^n', repeatCount: 3, source: '2016–17, 2021–22, 2022–23' },
-  { id: 'z-d', unitId: 'z-transform', code: 'Q4(d)', titleAr: 'تحويل Z باستخدام Symbolic Toolbox في MATLAB', math: 'X(nT) = a^n \\cos\\left(\\dfrac{n\\pi}{2}\\right)', repeatCount: 3, source: '2016–17, 2021–22, 2022–23' },
+export const Z_TRANSFORM_FORMULAS = [
+  { nameAr: 'تعريف تحويل Z', math: '\\mathcal{Z}\\{x(nT)\\} = \\sum_{n=0}^{\\infty} x(nT) z^{-n}' },
+  { nameAr: 'الربط بين لابلاس وتحويل Z', math: '\\mathcal{L}\\{x(t)\\} = \\lim_{T\\to 0} T\\,\\mathcal{Z}\\{x(nT)\\}\\Big|_{z=e^{sT}}' },
+  { nameAr: 'المتسلسلة الهندسية', math: '\\sum_{n=0}^{\\infty} r^n = \\dfrac{1}{1-r}, \\quad |r| < 1' },
+  { nameAr: 'نبضة الوحدة δ(n)', math: '\\mathcal{Z}\\{\\delta(n)\\} = 1' },
+  { nameAr: 'دالة الوحدة u(n)', math: '\\mathcal{Z}\\{u(n)\\} = \\dfrac{1}{1 - z^{-1}} = \\dfrac{z}{z - 1}, \\quad |z| > 1' },
+  { nameAr: 'المتتابعة الأسية Kⁿ = e⁻ᵃⁿᵀ', math: '\\mathcal{Z}\\{K^n\\} = \\dfrac{1}{1 - Kz^{-1}} = \\dfrac{z}{z - K}, \\quad |z| > |K|' },
+  { nameAr: 'المتتابعة aⁿ cos(nπ/2)', math: '\\mathcal{Z}\\{a^n\\cos(n\\pi/2)\\} = \\dfrac{1}{1 + a^2 z^{-2}} = \\dfrac{z^2}{z^2 + a^2}, \\quad |z| > |a|' },
+  { nameAr: 'المتتابعة aⁿ sin(nπ/2)', math: '\\mathcal{Z}\\{a^n\\sin(n\\pi/2)\\} = \\dfrac{az^{-1}}{1 + a^2 z^{-2}} = \\dfrac{az}{z^2 + a^2}, \\quad |z| > |a|' },
 ];
+
+export const MISSING_UNIT_EXAMS: MissingExamItem[] = [];
