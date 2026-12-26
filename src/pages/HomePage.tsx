@@ -9,6 +9,7 @@ import {
   Clock,
   Flame,
   Layers,
+  NotebookPen,
   Sparkles,
 } from 'lucide-react';
 import { LESSONS, UNITS, getCurriculumStats } from '../data/curriculum';
@@ -82,6 +83,13 @@ export function HomePage({ completedLessons, masteredIds }: HomePageProps) {
             >
               <ClipboardList className="h-4 w-4" />
               بنك الأسئلة ({totalExamSolved} سؤال امتحان)
+            </Link>
+            <Link
+              to="/notebook-guide"
+              className="inline-flex items-center gap-2 rounded-xl border border-amber-400/60 bg-amber-500/10 px-4 py-2.5 text-sm font-bold text-amber-800 transition hover:bg-amber-500/20 dark:text-amber-300"
+            >
+              <NotebookPen className="h-4 w-4" />
+              الكشكول الذهبي (9 صفحات + مخططات)
             </Link>
             <Link
               to="/surprise"

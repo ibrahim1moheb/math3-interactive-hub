@@ -10,6 +10,7 @@ import {
   Home,
   Menu,
   Moon,
+  NotebookPen,
   Sparkles,
   Sun,
   X,
@@ -41,6 +42,7 @@ export function Layout({ children, dark, onToggleDark, completedLessons }: Layou
     { to: '/laplace-lab', label: 'مختبر لابلاس 3D', icon: Box },
     { to: '/exam-bank', label: 'بنك الامتحانات (32 حل)', icon: ClipboardList },
     { to: '/formula-sheet', label: 'ورقة القوانين والقاموس', icon: FileSpreadsheet },
+    { to: '/notebook-guide', label: 'الكشكول الذهبي (9 صفحات)', icon: NotebookPen },
     { to: '/surprise', label: 'ليلة الامتحان (مفاجأة)', icon: Sparkles },
   ];
 
